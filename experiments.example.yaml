@@ -1,0 +1,30 @@
+experiments:
+  - name: claude-opus-4-7 (no thinking)
+    model: anthropic/claude-opus-4-7
+    n_games: 3
+    seed_base: 0
+    max_tokens: 1024
+
+  - name: claude-opus-4-7 (thinking 4k)
+    model: anthropic/claude-opus-4-7
+    thinking: {type: enabled, budget_tokens: 4000}
+    temperature: 1.0
+    max_tokens: 6000
+    n_games: 3
+    seed_base: 0
+
+  - name: claude-haiku-4-5 (smoke)
+    model: anthropic/claude-haiku-4-5-20251001
+    n_games: 2
+    seed_base: 0
+
+  - name: gpt-4o
+    model: openai/gpt-4o
+    temperature: 1.0
+    n_games: 3
+    seed_base: 0
+
+  - name: gemini-2-flash
+    model: gemini/gemini-2.0-flash
+    n_games: 3
+    seed_base: 0

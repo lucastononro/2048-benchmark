@@ -1,0 +1,60 @@
+type Props = {
+  size?: number;
+  className?: string;
+  label?: string;
+};
+
+export function Spinner({ size = 16, className = "", label }: Props) {
+  return (
+    <span
+      className={`inline-flex items-center gap-2 text-slate-600 ${className}`}
+      role="status"
+      aria-live="polite"
+    >
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 24 24"
+        fill="none"
+        className="animate-spin text-slate-500"
+        aria-hidden="true"
+      >
+        <circle
+          cx="12"
+          cy="12"
+          r="9"
+          stroke="currentColor"
+          strokeOpacity="0.25"
+          strokeWidth="3"
+        />
+        <path
+          d="M21 12a9 9 0 0 0-9-9"
+          stroke="currentColor"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+      </svg>
+      {label && <span className="text-xs">{label}</span>}
+    </span>
+  );
+}
+
+/** Three-dot bouncing loader for prominent empty/waiting states. */
+export function BouncingDots({ className = "" }: { className?: string }) {
+  return (
+    <span className={`inline-flex items-center gap-1 ${className}`} aria-hidden="true">
+      <span
+        className="inline-block h-2 w-2 rounded-full bg-slate-500 animate-bouncedot"
+        style={{ animationDelay: "0ms" }}
+      />
+      <span
+        className="inline-block h-2 w-2 rounded-full bg-slate-500 animate-bouncedot"
+        style={{ animationDelay: "150ms" }}
+      />
+      <span
+        className="inline-block h-2 w-2 rounded-full bg-slate-500 animate-bouncedot"
+        style={{ animationDelay: "300ms" }}
+      />
+    </span>
+  );
+}
